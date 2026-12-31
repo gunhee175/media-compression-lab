@@ -52,11 +52,7 @@
 
 아래 표는 칩이 AV1 영상을 HW로 DEC할 수 있는지를 정리한 것이다. 기본 앱에서 미리보기까지 되는지는 앱과 운영체제 버전에 따라 달라질 수 있다.
 
-<<<<<<< HEAD
 | 기기 | 탑재 칩 | AV1 HW DEC |
-=======
-| 기기 | 탑재 칩 | AV1 HW DCODE |
->>>>>>> 4fa429e20db5f2d0c53ac4ab251f7b0316e86ec7
 | --- | --- | --- |
 | [갤럭시 북6 울트라](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-ultra/) | [인텔 코어 Ultra X7 358H](https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html) 모델 기준 | 지원 |
 | 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | 미지원 |
