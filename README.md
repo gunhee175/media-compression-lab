@@ -14,7 +14,6 @@
 | File | How | Tool |
 | --- | --- | --- |
 | JPEG | 품질 80 안팎에서 시작해 확대해 비교한다. 여러 번 다시 저장하지 않는다. | [Caesium](https://saerasoft.com/) |
-| HEIC | 이미 압축 효율이 높다. 호환성 문제가 없으면 그대로 둔다. | 변환하지 않음 |
 | mp4 | 폰에서 자주 볼 것은 H.265, 용량이 우선이면 AV1. 짧은 구간으로 먼저 시험한다. | [HandBrake](https://handbrake.fr/) |
 | mp4 | 변환 전에 코덱, 해상도, 프레임, 비트레이트를 확인한다. | [MediaInfo](https://mediaarea.net/MediaInfo) |
 
@@ -24,6 +23,7 @@
 | --- | --- | --- |
 | JPEG | 브라우저에서 결과를 보며 품질을 조절할 수 있다. | [Squoosh](https://squoosh.app/) |
 | PNG | 글자와 선이 뭉개지지 않게 하려면 무손실로 줄이면 된다. | [oxipng](https://github.com/oxipng/oxipng), Caesium |
+| HEIC | 이미 압축 효율이 높다. 호환성 문제가 없으면 그대로 둔다. | 변환하지 않음 |
 | mp4 | HandBrake 없이 직접 변환할 때의 선택지. | [FFmpeg](https://ffmpeg.org/) (단독 사용) |
 | mp4 | 원본과 변환본의 길이, 해상도, 코덱을 명령어로 뽑아 비교한다. | [ffprobe](https://ffmpeg.org/ffprobe.html) |
 | mp4 | 필요 없는 앞뒤 구간은 재인코딩 없이 잘라 화질 손실 없이 줄인다. 자르는 위치는 키프레임에 따라 조금 어긋날 수 있다. | [LosslessCut](https://github.com/mifi/lossless-cut) |
@@ -38,9 +38,9 @@
 
 사진을 정리할 때는 JPEG를 [Caesium](https://saerasoft.com/)에 한꺼번에 넣고 품질을 조절하곤 했다. 그러다 동영상 폴더를 보고 궁금해졌다. 내 눈에 별 차이가 없어 보이는 선에서 영상은 얼마나 작아질까?
 
-## D 드라이브에 원본을 두고 C 드라이브에서 비교하기
+## 4K 영상으로 비교해 보기
 
-윈도우 PC에서 D 드라이브의 원본을 열고, 변환본은 동영상 폴더에 모았다. 코덱과 화질 설정을 바꿔 가며 같은 장면을 반복해서 틀어 봤다.
+윈도우 PC에서 코덱과 화질 설정을 바꿔 가며 같은 장면을 반복해서 틀어 봤다.
 
 원본은 갤럭시 S22+로 찍은 56초짜리 4K 영상이다. [MediaInfo](https://mediaarea.net/MediaInfo)로 열어 보니 3840×2160, 초당 약 29.75프레임, 8비트 HEVC에 영상 비트레이트가 76.6Mbps였고 크기는 약 522MB였다. 이미 H.265였다. 같은 코덱으로 다시 저장해도 작아질까?
 
