@@ -54,11 +54,11 @@
 
 | 기기 | 탑재 칩 | AV1 HW DEC |
 | --- | --- | --- |
-| [갤럭시 북6 울트라](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-ultra/) | [인텔 코어 Ultra X7 358H](https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html) 모델 기준 | 지원 |
-| 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | 미지원 |
-| 아이폰 16 프로 | [A18 Pro](https://apple-silicon.eustasy.org/devices/iphone/16/pro/) | 지원 |
-| 갤럭시 S21 (Kor) | 엑시노스 2100 | 지원 |
-| 갤럭시 S22+ (Kor) | 스냅드래곤 8 Gen 1 | 미지원 |
+| [갤럭시 북6 울트라](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-ultra/) | [인텔 코어 Ultra X7 358H](https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html) 모델 기준 | ✅ |
+| 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | ❌ |
+| 아이폰 16 프로 | [A18 Pro](https://apple-silicon.eustasy.org/devices/iphone/16/pro/) | ✅ |
+| 갤럭시 S21 (Kor) | 엑시노스 2100 | ✅ |
+| 갤럭시 S22+ (Kor) | 스냅드래곤 8 Gen 1 | ❌ |
 
 ### PC에서 AV1으로 변환할 때는?
 
@@ -66,9 +66,9 @@
 
 | 코덱 | RTX 3060 HW enc | RTX 3060 HW DEC | CPU SW ENC 예시 |
 | --- | --- | --- | --- |
-| H.264 / AVC | 지원 | 지원 | x264 |
-| H.265 / HEVC | 지원 | 지원 | x265 |
-| AV1 | 미지원 | 지원 | SVT-AV1 |
+| H.264 / AVC | ✅ | ✅ | x264 |
+| H.265 / HEVC | ✅ | ✅ | x265 |
+| AV1 | ❌ | ✅ | SVT-AV1 |
 
 RTX 3060은 AV1 영상을 재생할 때는 쓸 수 있지만, AV1으로 ENC할 때는 쓸 수 없다. HandBrake에서 SVT-AV1을 고르면 CPU가 이 작업을 맡는다.
 
