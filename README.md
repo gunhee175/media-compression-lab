@@ -6,6 +6,8 @@
 
 소니 α7R IV와 α7C로 찍은 RAW 파일에 JPEG, 동영상까지 쌓여 있으니 용량이 클 만도 하다. 그래도 막상 하나씩 열어 보면 지우기가 아깝다. 결국 이번에도 파일을 지우는 대신 크기를 줄여 보기로 했다.
 
+오늘은 그중에서도 동영상 압축에 집중했다. 사진은 예전부터 Caesium으로 줄여 왔는데, 영상은 어떤 프로그램을 쓰면 좋을지 몰라 AI에게 먼저 물어봤다.
+
 처음에 떠올린 건 무손실 압축이었다. 그런데 갤럭시 S22+로 찍은 4K 영상을 [MediaInfo](https://mediaarea.net/MediaInfo)로 열어 보니 이미 H.265로 압축돼 있었다. 그래서 궁금해졌다. **약간의 손실을 허용하되 내 눈에 차이가 잘 보이지 않는 선까지 줄이면, 이 영상은 얼마나 작아질까?**
 
 ## 같은 영상, 같은 4K, 다른 파일 크기
@@ -38,23 +40,39 @@
 
 이번에는 같은 장면을 여러 번 돌려 봤지만 화질 점수를 따로 측정하지 않았고, 오디오 설정도 파일별로 대조하지 않았다. 89%라는 숫자는 이 영상에 AV1 RF 22를 적용했을 때의 결과다.
 
-## 내 휴대폰에서 자주 볼 영상이라면
+## 갤럭시 S21에서 되던 미리보기가 S22+에서는 안 됐다
 
-용량만 보면 AV1이 끌렸다. 그런데 자주 볼 영상이라면 파일 크기만큼 재생 환경도 중요하다. PC에서 변환한 영상이 휴대폰에서도 부드럽게 재생될지가 궁금했다.
+용량만 보면 58.4MB짜리 AV1 파일이 가장 매력적이었다. 그런데 삼성 갤러리 앱의 동영상 미리보기에서 뜻밖의 차이가 있었다. **국내판 갤럭시 S21에서는 AV1 영상의 미리보기가 재생됐는데, 한 세대 뒤에 나온 S22+에서는 재생되지 않았다.**
 
-여기서 중요한 건 영상을 압축하는 일(인코딩)과 재생을 위해 풀어내는 일(디코딩)을 기기가 각각 지원하는지다. 내 PC의 RTX 3060과 국내판 갤럭시 S22+를 기준으로 정리했다.
+두 기기에 들어간 칩을 보면 실마리가 보인다. 국내판 S21에 탑재된 [엑시노스 2100](https://image.semiconductor.samsung.com/content/samsung/p6/etc/exynos/file/solution/MobileProcessor-2100.pdf)은 AV1을 하드웨어로 디코딩할 수 있다. 반면 국내판 S22+에 들어간 [스냅드래곤 8 Gen 1](https://arstechnica.com/gadgets/2022/02/report-qualcomm-will-support-av1-video-codec-in-2023/)에는 AV1 전용 디코더가 없다.
 
-| 코덱 | RTX 3060 하드웨어 인코딩 | RTX 3060 하드웨어 디코딩 | CPU 소프트웨어 인코더 예시 | S22+ 하드웨어 디코딩 |
-| --- | --- | --- | --- | --- |
-| H.264 / AVC | 지원 | 지원 | x264 | 지원 |
-| H.265 / HEVC | 지원 | 지원 | x265 | 지원 |
-| AV1 | 미지원 | 지원 | SVT-AV1 | 미지원 |
+그렇다고 S22+에서 AV1 영상을 아예 볼 수 없는 건 아니다. 소프트웨어 디코딩을 지원하는 플레이어로 열어 볼 수 있다. 다만 영상을 찾을 때마다 갤러리에서 바로 미리 볼 수 있느냐는 내게 꽤 큰 차이다.
+
+### 다른 기기에서는 어떨까?
+
+아래 표는 칩이 AV1 영상을 하드웨어로 디코딩할 수 있는지를 정리한 것이다. 기본 앱에서 미리보기까지 되는지는 앱과 운영체제 버전에 따라 달라질 수 있다.
+
+| 기기 | 탑재 칩 | AV1 하드웨어 디코딩 |
+| --- | --- | --- |
+| [갤럭시 북6 울트라](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-ultra/) | [인텔 코어 Ultra X7 358H](https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html) 모델 기준 | 지원 |
+| 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | 미지원 |
+| 아이폰 16 프로 | [A18 Pro](https://apple-silicon.eustasy.org/devices/iphone/16/pro/) | 지원 |
+| 갤럭시 S21 (국내판) | 엑시노스 2100 | 지원 |
+| 갤럭시 S22+ (국내판) | 스냅드래곤 8 Gen 1 | 미지원 |
+
+### PC에서 AV1으로 변환할 때는?
+
+영상을 재생할 때는 디코딩 성능이 중요하지만, HandBrake로 파일을 만들 때는 인코딩을 어느 장치가 맡는지도 살펴봐야 한다.
+
+| 코덱 | RTX 3060 하드웨어 인코딩 | RTX 3060 하드웨어 디코딩 | CPU 소프트웨어 인코더 예시 |
+| --- | --- | --- | --- |
+| H.264 / AVC | 지원 | 지원 | x264 |
+| H.265 / HEVC | 지원 | 지원 | x265 |
+| AV1 | 미지원 | 지원 | SVT-AV1 |
 
 RTX 3060은 AV1 영상을 재생할 때는 쓸 수 있지만, AV1으로 인코딩할 때는 쓸 수 없다. HandBrake에서 SVT-AV1을 고르면 CPU가 이 작업을 맡는다.
 
-갤럭시 S22+에 들어간 Snapdragon 8 Gen 1에는 AV1 전용 디코더가 없다. 앱에 따라 소프트웨어로 재생할 수는 있어도 4K 영상이 끊기지 않는지, 배터리가 얼마나 빨리 닳는지는 직접 확인해 봐야 한다.
-
-그래서 휴대폰에서 자주 볼 영상은 **H.265 NVENC CQ 22**부터 시험해 보려 한다. AV1은 같은 장면을 휴대폰에 옮겨 재생해 본 뒤 보관용으로 쓸지 결정할 생각이다.
+그래서 S22+에서 자주 찾아볼 영상은 **H.265 NVENC CQ 22**부터 시험해 보려 한다. AV1은 갤러리 미리보기가 필요 없는 보관용 영상부터 고려할 생각이다.
 
 참고 자료 · [RTX 30 시리즈와 AV1 인코딩](https://developer.nvidia.com/blog/improving-video-quality-and-performance-with-av1-and-nvidia-ada-lovelace-architecture) · [Snapdragon과 AV1 지원 시점](https://arstechnica.com/gadgets/2022/02/report-qualcomm-will-support-av1-video-codec-in-2023/)
 
