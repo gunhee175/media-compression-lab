@@ -1,6 +1,13 @@
-# 56초짜리 4K 영상이 522MB라니
+# 1분 4K 영상이 522MB라니
 
-2026년 12월 31일 · 윈도우에서 해 본 사진과 동영상 압축 실험
+2026년 12월 31일 · Windows 11 환경에서의 사진과 동영상 압축 실험
+
+## 1줄요약:
+사진은 [caesium](https://saerasoft.com/), 동영상은 [handbrake](https://handbrake.fr/)
+
+동영상 정보는 [MediaInfo](https://mediaarea.net/MediaInfo)
+
+Caesium과 HandBrake 모두 일괄 처리 가능.
 
 마음 같아선 5TB짜리 SSD를 하나 사서 찍어 둔 사진과 영상을 몽땅 옮기고 싶다. 그런데 SSD 가격을 보고 나면 다시 사진 폴더를 열게 된다. 지울 만한 게 있나 싶어서다.
 
@@ -8,7 +15,7 @@
 
 오늘은 그중에서도 동영상 압축에 집중했다. 사진은 예전부터 Caesium으로 줄여 왔는데, 영상은 어떤 프로그램을 쓰면 좋을지 몰라 AI에게 먼저 물어봤다.
 
-처음에 떠올린 건 무손실 압축이었다. 그런데 갤럭시 S22+로 찍은 4K 영상을 [MediaInfo](https://mediaarea.net/MediaInfo)로 열어 보니 이미 H.265로 압축돼 있었다. 그래서 궁금해졌다. **약간의 손실을 허용하되 내 눈에 차이가 잘 보이지 않는 선까지 줄이면, 이 영상은 얼마나 작아질까?**
+처음에 떠올린 건 무손실 압축이었다. 그런데 갤럭시 S22+로 찍은 4K 영상을 [MediaInfo](https://mediaarea.net/MediaInfo)로 열어 보니 이미 H.265로 압축돼 있었다. 그렇다면, **약간의 손실을 허용하되 내 눈에 차이가 잘 보이지 않는 선까지 줄이면, 이 영상은 얼마나 작아질까?**
 
 ## 같은 영상, 같은 4K, 다른 파일 크기
 
@@ -40,25 +47,26 @@
 
 이번에는 같은 장면을 여러 번 돌려 봤지만 화질 점수를 따로 측정하지 않았고, 오디오 설정도 파일별로 대조하지 않았다. 89%라는 숫자는 이 영상에 AV1 RF 22를 적용했을 때의 결과다.
 
-## 갤럭시 S21에서 되던 미리보기가 S22+에서는 안 됐다
+## 갤럭시 S21(KR)에서 되던 `AV1 DEC`, S22+(KR)에선 안 됨
 
-용량만 보면 58.4MB짜리 AV1 파일이 가장 매력적이었다. 그런데 삼성 갤러리 앱의 동영상 미리보기에서 뜻밖의 차이가 있었다. **국내판 갤럭시 S21에서는 AV1 영상의 미리보기가 재생됐는데, 한 세대 뒤에 나온 S22+에서는 재생되지 않았다.**
+압축 효율은 `AV1`이 가장 매력적이다. 근데 `S22+(KR)`에서 삼성 갤러리 앱의 동영상 preview가 안 된다.
 
-두 기기에 들어간 칩을 보면 실마리가 보인다. 국내판 S21에 탑재된 [엑시노스 2100](https://image.semiconductor.samsung.com/content/samsung/p6/etc/exynos/file/solution/MobileProcessor-2100.pdf)은 AV1을 HW로 DEC할 수 있다. 반면 국내판 S22+에 들어간 [스냅드래곤 8 Gen 1](https://arstechnica.com/gadgets/2022/02/report-qualcomm-will-support-av1-video-codec-in-2023/)에는 AV1 전용 디코더가 없다.
+S21(KR)에 탑재된 [엑시노스 2100](https://image.semiconductor.samsung.com/content/samsung/p6/etc/exynos/file/solution/MobileProcessor-2100.pdf)은 AV1 HW DEC를 지원한다. 반면 S22+(KR)에 들어간 [스냅드래곤 8 Gen 1](https://arstechnica.com/gadgets/2022/02/report-qualcomm-will-support-av1-video-codec-in-2023/)에는 AV1 전용 DEC가 없다. (당시 경쟁 칩보다 AV1 같은 최신 코덱 지원이 빠른 편이었다.)
 
-그렇다고 S22+에서 AV1 영상을 아예 볼 수 없는 건 아니다. SW DEC을 지원하는 플레이어로 열어 볼 수 있다. 다만 영상을 찾을 때마다 갤러리에서 바로 미리 볼 수 있느냐는 내게 꽤 큰 차이다.
+그렇다고 S22+에서 AV1 영상을 아예 볼 수 없는 건 아니다. SW DEC으로 갤럭시 기본 플레이어로 열어 볼 수 있다. 다만 배터리, 발열 트레이드오프가 따른다.
 
 ### 다른 기기에서는 어떨까?
 
-아래 표는 칩이 AV1 영상을 HW로 DEC할 수 있는지를 정리한 것이다. 기본 앱에서 미리보기까지 되는지는 앱과 운영체제 버전에 따라 달라질 수 있다.
+아래 표는 칩이 AV1 영상을 HW로 DEC·ENC할 수 있는지를 정리한 것이다. 기본 앱에서 미리보기까지 되는지는 앱과 운영체제 버전에 따라 달라질 수 있다.
 
-| 기기 | 탑재 칩 | AV1 HW DEC |
-| --- | --- | --- |
-| [갤럭시 북6 울트라](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-ultra/) | [인텔 코어 Ultra X7 358H](https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html) 모델 기준 | ✅ |
-| 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | ❌ |
-| 아이폰 16 프로 | [A18 Pro](https://apple-silicon.eustasy.org/devices/iphone/16/pro/) | ✅ |
-| 갤럭시 S21 (Kor) | 엑시노스 2100 | ✅ |
-| 갤럭시 S22+ (Kor) | 스냅드래곤 8 Gen 1 | ❌ |
+| 기기 | 탑재 칩 | AV1 HW DEC | AV1 HW ENC |
+| --- | --- | --- | --- |
+| [갤럭시 북6 프로](https://www.samsung.com/us/computers/galaxy-book/galaxy-book6-pro/) | [인텔 CORE ULTRA 5 / 7 (시리즈 3)](https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra.html) | ✅ | ✅ |
+| PC | RTX 3060 | ✅ | ❌ |
+| 맥북 | [Apple M1](https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/) | ❌ | ❌ |
+| 아이폰 16 프로 | [A18 Pro](https://apple-silicon.eustasy.org/devices/iphone/16/pro/) | ✅ | ❌ |
+| 갤럭시 S21(KR) | 엑시노스 2100 | ✅ | ❌ |
+| 갤럭시 S22+(KR) | 스냅드래곤 8 Gen 1 | ❌ | ❌ |
 
 ### PC에서 AV1으로 변환할 때는?
 
@@ -111,7 +119,7 @@ JPEG는 품질 80 안팎에서 몇 장만 먼저 변환해 원본과 확대 비�
 | RAW(ARW 등) | 손실 압축은 피한다. 필요하면 무손실 DNG로 변환한다. | [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/digital-negative.html) |
 | 음원 | 무손실 음원은 FLAC으로 보관하고, 공유할 때는 AAC나 Opus로 변환한다. | [FFmpeg](https://ffmpeg.org/) |
 
-## 다음에는 원본을 지우기 전에
+## 원본을 지우기 전
 
 사진 폴더를 정리할 때 놓친 건 압축 전 용량이었고, 이번 영상 실험에서 놓친 건 일부 변환본의 해상도였다. 다음에는 폴더 전체를 변환하기 전에 영상 한 편으로 먼저 시험해 보려 한다.
 
